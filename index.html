@@ -646,7 +646,6 @@ function mountArcade(z,kind,setup){
     preload:function(){
       const assets=window.INLINED_ASSETS||{};
       this.load.on('loaderror',file=>console.warn('Phaser asset failed:',file&&file.key));
-      this.load.image('cow-worker',assets.cowWorker||'assets/pics/cow-worker-cutout.png');
       this.load.image('dive-bg',assets.diveBg||'assets/pics/dive-bg.jpg');
       this.load.image('dive-niuma',assets.diveNiuma||'assets/pics/dive-niuma.png');
     },
@@ -672,26 +671,26 @@ function confirmRestart(){Q('restart-modal').classList.remove('on');reset();loca
 // ==================== Audio ====================
 const AUDIO_KEY='travel_audio_v1';
 const AUDIO_TRACKS={
-  interlude:'assets/audios/bgm/interlude.mp3',
-  tianjin:'assets/audios/bgm/Tianjin.mp3',
-  cangzhou:'assets/audios/bgm/Cangzhou.mp3',
-  kaifeng:'assets/audios/bgm/Kaifeng.mp3',
-  qingdao:'assets/audios/bgm/Qingdao.mp3',
-  shaoxing:'assets/audios/bgm/Shaoxing.mp3',
-  quanzhou:'assets/audios/bgm/Quanzhou.mp3',
-  coolestEthnic:'assets/audios/bgm/CoolestEthnic.mp3'
+  interlude:'assets/audios/bgm/interlude.webm',
+  tianjin:'assets/audios/bgm/Tianjin.webm',
+  cangzhou:'assets/audios/bgm/Cangzhou.webm',
+  kaifeng:'assets/audios/bgm/Kaifeng.webm',
+  qingdao:'assets/audios/bgm/Qingdao.webm',
+  shaoxing:'assets/audios/bgm/Shaoxing.webm',
+  quanzhou:'assets/audios/bgm/Quanzhou.webm',
+  coolestEthnic:'assets/audios/bgm/CoolestEthnic.webm'
 };
 const SFX_TRACKS={
-  keyboard:'assets/audios/se/keyboard.mp3',
-  email:'assets/audios/se/e-mail.mp3',
-  button:'assets/audios/se/button.mp3',
-  beer:'assets/audios/se/beer.mp3',
-  card:'assets/audios/se/card_flipping.mp3',
-  openbox:'assets/audios/se/openbox.mp3',
-  subtitles:'assets/audios/se/subtitles.mp3',
-  dive:'assets/audios/se/dive.mp3',
-  travelFinish:'assets/audios/se/travel_finish.mp3',
-  alarm:'assets/audios/se/alarm.mp3'
+  keyboard:'assets/audios/se/keyboard.webm',
+  email:'assets/audios/se/e-mail.webm',
+  button:'assets/audios/se/button.webm',
+  beer:'assets/audios/se/beer.webm',
+  card:'assets/audios/se/card_flipping.webm',
+  openbox:'assets/audios/se/openbox.webm',
+  subtitles:'assets/audios/se/subtitles.webm',
+  dive:'assets/audios/se/dive.webm',
+  travelFinish:'assets/audios/se/travel_finish.webm',
+  alarm:'assets/audios/se/alarm.webm'
 };
 let audioSettings={music:.7,sfx:.8};
 let activeMusicKey=null,activeMusic=null;
@@ -1148,7 +1147,18 @@ function rRhythm(z,g,cid,si){
     const colors=[0xe2b04a,0x58d5d1,0xff7b62,0x9b8cff],beams=[],rings=[],labels=['上','下','左','右'];
     scene.add.rectangle(180,94,360,188,0x08101d,.78);
     const waves=scene.add.graphics(),dust=scene.add.graphics(),spot=scene.add.ellipse(180,142,112,20,0x000000,.24);
-    const cow=scene.add.image(180,122,'cow-worker').setOrigin(.5,1).setScale(.052);
+    const cow=scene.add.container(180,122);
+    cow.add([
+      scene.add.ellipse(0,-46,18,20,0xf2d7ad).setStrokeStyle(1,0x2c2118,.7),
+      scene.add.rectangle(0,-25,22,30,0x2b3b46).setStrokeStyle(1,0x76d5d1,.45),
+      scene.add.line(0,0,-10,-35,-26,-20,0xe7dece).setLineWidth(4),
+      scene.add.line(0,0,10,-35,26,-20,0xe7dece).setLineWidth(4),
+      scene.add.line(0,0,-7,-10,-18,8,0x1b2632).setLineWidth(5),
+      scene.add.line(0,0,7,-10,18,8,0x1b2632).setLineWidth(5),
+      scene.add.circle(-4,-49,1.4,0x1b2632),
+      scene.add.circle(4,-49,1.4,0x1b2632),
+      scene.add.arc(0,-44,5,15,165,false,0x000000,0).setStrokeStyle(1.2,0x7a4328,.9)
+    ]);
     scene.add.text(180,15,'炫舞团模式',{fontFamily:'Microsoft YaHei',fontSize:'13px',color:'#f3c96a'}).setOrigin(.5);
     for(let i=0;i<4;i++){
       const x=64+i*77;
@@ -1172,7 +1182,7 @@ function rRhythm(z,g,cid,si){
       ];
       const p=poses[di];
       scene.tweens.killTweensOf(cow);
-      scene.tweens.add({targets:cow,x:p.x||180,y:p.y||122,angle:p.angle,scaleX:p.scaleX,scaleY:p.scaleY,duration:120,ease:'Quad.easeOut',yoyo:true,onComplete:()=>cow.setPosition(180,122).setAngle(0).setScale(.052)});
+      scene.tweens.add({targets:cow,x:p.x||180,y:p.y||122,angle:p.angle,scaleX:p.scaleX*18,scaleY:p.scaleY*18,duration:120,ease:'Quad.easeOut',yoyo:true,onComplete:()=>cow.setPosition(180,122).setAngle(0).setScale(1)});
       scene.tweens.add({targets:spot,scaleX:di===1?1.25:.85,alpha:.34,duration:120,yoyo:true});
     }
     return {
@@ -1556,4 +1566,3 @@ function toggleMenu(){const menu=Q('menu');menu.classList.toggle('on');if(menu.c
 </script>
 </body>
 </html>
-
